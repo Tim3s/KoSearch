@@ -2,25 +2,30 @@
 
 한국어 검색 알고리즘을 동일한 문서와 qrels에서 비교하는 재현 가능한 검색 실험 프로젝트입니다. BM25, multilingual E5/BGE-M3 dense retrieval, 점수 정규화 hybrid, 검색 품질 지표, 지연 시간·메모리 측정과 FastAPI를 제공합니다. 각 함수의 docstring은 역할과 주요 동작을 한국어 또는 영어로 설명합니다.
 
-## 환경
+## Quick start
 
-- 검증 환경: Windows, Conda `KS`, Python 3.14.10, NVIDIA GeForce RTX 3090 (24 GB)
-- CUDA PyTorch, Hugging Face `datasets`, Sentence Transformers, FAISS CPU, FastAPI를 `requirements.txt`에 둡니다.
-- Dense model weights는 첫 사용 때 Hugging Face에서 다운로드되며 Git에 포함하지 않습니다.
-
-새 환경에서는 PyTorch 공식 CUDA wheel을 먼저 설치한 뒤 프로젝트 의존성을 설치합니다. 이 프로젝트 검증 환경에서는 CUDA 12.8 wheel과 RTX 3090을 사용했습니다.
+Windows PowerShell 기준입니다. 프로젝트 폴더에서 Conda 환경을 만들고 의존성을 설치합니다. 검증 환경은 Python 3.14.10, CUDA 12.8 wheel, NVIDIA GeForce RTX 3090 (24 GB)입니다.
 
 ```powershell
+conda create -n KS python=3.14.10 -y
 conda activate KS
 python -m pip install torch --index-url https://download.pytorch.org/whl/cu128
 python -m pip install -r requirements.txt
 ```
 
-GPU 확인:
+GPU 사용 여부를 확인하고 BM25 평가를 실행합니다.
 
 ```powershell
 python -c "import torch; print(torch.__version__, torch.cuda.is_available(), torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CPU')"
+python scripts/evaluate.py --methods bm25
 ```
+
+평가 데이터와 Dense 모델 가중치는 첫 실행 때 각각 Hugging Face에서 다운로드됩니다. BM25는 GPU나 모델 가중치 없이 실행할 수 있습니다. Dense/Hybrid 평가와 API 실행 방법은 아래 섹션을 참고하세요.
+
+## 환경
+
+- CUDA PyTorch, Hugging Face `datasets`, Sentence Transformers, FAISS CPU, FastAPI를 `requirements.txt`에 둡니다.
+- Dense model weights는 첫 사용 때 Hugging Face에서 다운로드되며 Git에 포함하지 않습니다.
 
 ## 구현
 
