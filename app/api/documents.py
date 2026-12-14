@@ -2,10 +2,9 @@
 
 from fastapi import APIRouter, Depends
 
-from app.api.dependencies import get_search_service
-from app.api.schemas import IndexDocumentsRequest
-from app.schemas import Document
-from app.services.search_service import SearchService
+from app import Document
+from app.api import IndexDocumentsRequest, get_search_service
+from app.services import SearchService
 
 router = APIRouter(prefix="/documents", tags=["documents"])
 

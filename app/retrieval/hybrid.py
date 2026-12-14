@@ -2,9 +2,8 @@
 
 from __future__ import annotations
 
-from app.retrieval.bm25 import BM25Index
-from app.retrieval.dense import DenseIndex
-from app.schemas import SearchResult
+from app import SearchResult
+from app.retrieval import BM25Index, DenseIndex
 
 
 class HybridRetriever:

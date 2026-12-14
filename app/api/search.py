@@ -4,9 +4,8 @@ import time
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 
-from app.api.dependencies import get_search_service
-from app.api.schemas import SearchHit, SearchRequest, SearchResponse
-from app.services.search_service import SearchNotReady, SearchService
+from app.api import SearchHit, SearchRequest, SearchResponse, get_search_service
+from app.services import SearchNotReady, SearchService
 
 router = APIRouter(tags=["search"])
 

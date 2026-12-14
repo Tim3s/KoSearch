@@ -8,9 +8,9 @@ import uuid
 from collections.abc import Sequence
 from typing import Any
 
-from app.evaluation.metrics import evaluate_ranking
-from app.schemas import RetrievalDataset
-from app.services.search_service import SearchService
+from app import RetrievalDataset
+from app.evaluation import evaluate_ranking
+from app.services import SearchService
 
 
 class BenchmarkRunner:

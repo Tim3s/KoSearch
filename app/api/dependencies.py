@@ -2,7 +2,7 @@
 
 from fastapi import HTTPException, Request
 
-from app.services.search_service import SearchService
+from app.services import SearchService
 
 
 def get_search_service(request: Request) -> SearchService:

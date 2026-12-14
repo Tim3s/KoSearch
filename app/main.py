@@ -7,10 +7,9 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from app.api import documents, evaluate, experiments, search
-from app.config import get_settings
-from app.models.embedder import load_embedder
-from app.services.experiment_service import ExperimentStore
-from app.services.search_service import SearchService
+from app import get_settings
+from app.models import load_embedder
+from app.services import ExperimentStore, SearchService
 
 
 def create_app() -> FastAPI:

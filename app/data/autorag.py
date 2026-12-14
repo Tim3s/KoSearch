@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections import defaultdict
 from typing import Any
 
-from app.schemas import Document, Query, RetrievalDataset
+from app import Document, Query, RetrievalDataset
 
 
 DEFAULT_DATASET_ID = "mteb/AutoRAGRetrieval"

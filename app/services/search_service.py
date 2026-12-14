@@ -6,11 +6,9 @@ import time
 from pathlib import Path
 from typing import Sequence
 
-from app.models.embedder import Embedder
-from app.retrieval.bm25 import BM25Index
-from app.retrieval.dense import DenseIndex, model_index_path
-from app.retrieval.hybrid import HybridRetriever
-from app.schemas import Document, SearchResult
+from app import Document, SearchResult
+from app.models import Embedder
+from app.retrieval import BM25Index, DenseIndex, HybridRetriever, model_index_path
 
 
 class SearchNotReady(RuntimeError):

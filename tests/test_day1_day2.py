@@ -2,10 +2,11 @@ from __future__ import annotations
 
 import unittest
 
-from app.data.autorag import DatasetLoadError, _field, build_retrieval_dataset
-from app.evaluation.metrics import evaluate_ranking, mrr_at_k, ndcg_at_k, recall_at_k
-from app.retrieval.bm25 import BM25Index
-from app.schemas import Document, Query, RetrievalDataset
+from app import Document, Query, RetrievalDataset
+from app.data import DatasetLoadError, build_retrieval_dataset
+from app.data.autorag import _field
+from app.evaluation import evaluate_ranking, mrr_at_k, ndcg_at_k, recall_at_k
+from app.retrieval import BM25Index
 
 
 class SchemaTests(unittest.TestCase):

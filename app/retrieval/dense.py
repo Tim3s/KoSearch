@@ -10,8 +10,8 @@ from typing import Sequence
 
 import numpy as np
 
-from app.models.embedder import Embedder
-from app.schemas import Document, SearchResult
+from app import Document, SearchResult
+from app.models import Embedder
 
 
 class DenseIndex:

@@ -10,11 +10,10 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from app.config import Settings
-from app.data.autorag import DEFAULT_DATASET_ID, load_autorag_retrieval
-from app.models.embedder import load_embedder
-from app.services.benchmark import BenchmarkRunner
-from app.services.experiment_service import ExperimentStore
+from app import Settings
+from app.data import DEFAULT_DATASET_ID, load_autorag_retrieval
+from app.models import load_embedder
+from app.services import BenchmarkRunner, ExperimentStore
 
 DEFAULTS = Settings()
 

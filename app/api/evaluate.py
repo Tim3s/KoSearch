@@ -2,12 +2,9 @@
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 
-from app.api.dependencies import get_search_service
-from app.api.schemas import EvaluateRequest
-from app.data.autorag import DatasetLoadError, load_autorag_retrieval
-from app.services.benchmark import BenchmarkRunner
-from app.services.experiment_service import ExperimentStore
-from app.services.search_service import SearchService
+from app.api import EvaluateRequest, get_search_service
+from app.data import DatasetLoadError, load_autorag_retrieval
+from app.services import BenchmarkRunner, ExperimentStore, SearchService
 
 router = APIRouter(tags=["evaluation"])
 

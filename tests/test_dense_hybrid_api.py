@@ -9,12 +9,10 @@ from typing import Sequence
 import numpy as np
 import httpx
 
-from app.models.embedder import Embedder
-from app.retrieval.dense import DenseIndex, model_index_path
-from app.retrieval.hybrid import HybridRetriever
-from app.schemas import Document
-from app.services.experiment_service import ExperimentStore
-from app.services.search_service import SearchNotReady, SearchService
+from app import Document
+from app.models import Embedder
+from app.retrieval import DenseIndex, HybridRetriever, model_index_path
+from app.services import ExperimentStore, SearchNotReady, SearchService
 
 
 class FakeEmbedder:

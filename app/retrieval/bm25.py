@@ -7,7 +7,7 @@ import re
 from collections import Counter, defaultdict
 from typing import Iterable
 
-from app.schemas import Document, SearchResult
+from app import Document, SearchResult
 
 
 _TOKEN_PATTERN = re.compile(r"[가-힣]+|[A-Za-z]+|\d+")
